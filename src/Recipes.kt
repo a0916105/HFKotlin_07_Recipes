@@ -7,4 +7,11 @@ fun main(args: Array<String>) {
     //==或equals在一般類別是比較是否同物件，如果要比較相同內容，需宣告成資料類別
     println(r1 == r2)
     println(r1.equals(r2))
+    //資料類別也覆寫了Any超類別的hashCode和toString
+    //相同內容會回傳相同的hashCode值
+    println(r1.hashCode())
+    println(r2.hashCode())
+    //toString會回傳各個屬性的值
+    println(r1.toString())
+    println(r2.toString())
 }
