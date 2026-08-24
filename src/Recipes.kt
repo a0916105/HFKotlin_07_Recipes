@@ -1,0 +1,10 @@
+//資料類別沒有內文的話，可以省略{}
+data class Recipe(val title: String, val isVegetarian: Boolean)
+
+fun main(args: Array<String>) {
+    val r1 = Recipe("Chicken Bhuna", false)
+    val r2 = Recipe("Chicken Bhuna", false)
+    //==或equals在一般類別是比較是否同物件，如果要比較相同內容，需宣告成資料類別
+    println(r1 == r2)
+    println(r1.equals(r2))
+}
