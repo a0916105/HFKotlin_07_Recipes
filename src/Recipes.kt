@@ -18,6 +18,9 @@ fun main(args: Array<String>) {
     val r3 = r1.copy(isVegetarian = true)
     println(r3.toString())
     //資料類別有componentN函式，取得按宣告順序屬性的值
-    val title = r3.component1() //val title = r3.title
-    println(title)
+    val title3 = r3.component1() //val title = r3.title
+    println(title3)
+    //componentN函式可用來快速解構資料物件來指派給其他變數
+    val (title, vegetarian) = r3    //val title = r3.component1()； val vegetarian = r3.component2()
+    println("title = $title, vegetarian = $vegetarian")
 }
