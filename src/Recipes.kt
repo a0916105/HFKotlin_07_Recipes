@@ -7,6 +7,13 @@ data class Recipe(val title: String,
     //var mainIngredient = "" //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
 }
 
+class Mushroom(val size: Int, val isMagic: Boolean) {
+    //副建構式使用constructor關鍵字
+    constructor(isMagicParam: Boolean) : this(0, isMagicParam) {    //使用this()呼叫主建構式
+        //Code that runs when the secondary constructor is called
+    }
+}
+
 fun main(args: Array<String>) {
     /*val r1 = Recipe("Chicken Bhuna", false)
     val r2 = Recipe("Chicken Bhuna", false)
@@ -57,4 +64,10 @@ fun main(args: Array<String>) {
 
     //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
     //println(rI == rII)
+
+    //用有副建構式的類別來建立物件
+    val m1 = Mushroom(6, false) //使用主建構式來建立
+    println("m1 size is ${m1.size} and isMagic is ${m1.isMagic}")
+    val m2 = Mushroom(true) //使用副建構式來建立
+    println("m2 size is ${m2.size} and isMagic is ${m2.isMagic}")
 }
