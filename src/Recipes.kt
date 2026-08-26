@@ -26,4 +26,17 @@ fun main(args: Array<String>) {
     //用===確保物件是否一致
     println(r3 === r1)
     println(r1 === r2)
+    //用書整理的程式碼梳理一下剛剛所學
+    val rI = Recipe("Thai Curry", false)
+    val rII = Recipe(title = "Thai Curry", false)
+    val rIII = rI.copy(title = "Chicken Bhuna")
+    println("rI hash code: ${rI.hashCode()}")
+    println("rII hash code: ${rII.hashCode()}")
+    println("rIII hash code: ${rIII.hashCode()}")
+    println("rI toString: ${rI.toString()}")
+    println("rI == rII? ${rI == rII}")
+    println("rI === rII? ${rI === rII}")
+    println("rI == rIII? ${rI == rIII}")
+    val (titleI, vegetarianI) = rI
+    println("titleI is $titleI and vegetarianI is $vegetarianI")
 }
