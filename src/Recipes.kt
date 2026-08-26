@@ -25,6 +25,15 @@ fun findRecipes(
     return arrayOf(Recipe(title, ingredient, isVegetarian, difficulty))
 }
 
+//多載函式：回傳型態可能不同，但不能只改回傳型態，除非回傳型態是超類別的子型態，但引數必須更改才是多載
+fun addNumbers(a: Int, b: Int): Int {
+    return a + b
+}
+
+fun addNumbers(a: Double, b: Double): Double {
+    return a + b
+}
+
 fun main(args: Array<String>) {
     /*val r1 = Recipe("Chicken Bhuna", false)
     val r2 = Recipe("Chicken Bhuna", false)
@@ -85,4 +94,8 @@ fun main(args: Array<String>) {
     //函式也可以使用預設值
     val recipes = findRecipes("Thai Curry")
     println(recipes[0])
+
+    //多載函式
+    println(addNumbers(2, 5))
+    println(addNumbers(1.6, 7.3))
 }
