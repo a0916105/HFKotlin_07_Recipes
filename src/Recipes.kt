@@ -23,4 +23,7 @@ fun main(args: Array<String>) {
     //componentN函式可用來快速解構資料物件來指派給其他變數
     val (title, vegetarian) = r3    //val title = r3.component1()； val vegetarian = r3.component2()
     println("title = $title, vegetarian = $vegetarian")
+    //用===確保物件是否一致
+    println(r3 === r1)
+    println(r1 === r2)
 }
