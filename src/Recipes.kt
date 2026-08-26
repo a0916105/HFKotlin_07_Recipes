@@ -1,10 +1,14 @@
 //資料類別沒有內文的話，可以省略{}
-data class Recipe(val title: String, val isVegetarian: Boolean) {
-    var mainIngredient = "" //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
+data class Recipe(val title: String,
+                  val mainIngredient: String,
+                  val isVegetarian: Boolean = false,    //預設參數值
+                  val difficulty: String = "Easy"   //預設參數值
+) {
+    //var mainIngredient = "" //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
 }
 
 fun main(args: Array<String>) {
-    val r1 = Recipe("Chicken Bhuna", false)
+    /*val r1 = Recipe("Chicken Bhuna", false)
     val r2 = Recipe("Chicken Bhuna", false)
     //==或equals在一般類別是比較是否同物件，如果要比較相同內容，需宣告成資料類別
     println(r1 == r2)
@@ -27,23 +31,30 @@ fun main(args: Array<String>) {
     println("title = $title, vegetarian = $vegetarian")
     //用===確保物件是否一致
     println(r3 === r1)
-    println(r1 === r2)
+    println(r1 === r2)*/
     //用書整理的程式碼梳理一下剛剛所學
-    val rI = Recipe("Thai Curry", false)
-    rI.mainIngredient = "Chicken"    //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
-    val rII = Recipe(title = "Thai Curry", false)
-    rII.mainIngredient = "Duck"  //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
+    //有預設參數值可以組成多種建構式，但請注意如果沒指定使用具名引數，要照宣告順序傳值
+    val rI = Recipe("Thai Curry", "Chicken")
+    //rI.mainIngredient = "Chicken"    //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
+    val rII = Recipe(title = "Thai Curry", mainIngredient = "Chicken")
+    //rII.mainIngredient = "Duck"  //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
     val rIII = rI.copy(title = "Chicken Bhuna")
+    val rIV = Recipe("Spaghetti Bolognese", "Tofu", true)
+    val rV = Recipe(mainIngredient = "Beef", title = "Spaghetti Bolognese", difficulty = "Moderate")
     println("rI hash code: ${rI.hashCode()}")
     println("rII hash code: ${rII.hashCode()}")
     println("rIII hash code: ${rIII.hashCode()}")
+    println("rIV hash code: ${rIV.hashCode()}")
+    println("rV hash code: ${rV.hashCode()}")
     println("rI toString: ${rI.toString()}")
+    println("rIV toString: ${rIV.toString()}")
+    println("rV toString: ${rV.toString()}")
     println("rI == rII? ${rI == rII}")
     println("rI === rII? ${rI === rII}")
     println("rI == rIII? ${rI == rIII}")
-    val (titleI, vegetarianI) = rI
+    val (titleI, mainIngredient, vegetarianI, difficulty) = rI
     println("titleI is $titleI and vegetarianI is $vegetarianI")
 
     //在資料類別內文的屬性，不是在建構式裡面，所以equals之類的函式會忽略它
-    println(rI == rII)
+    //println(rI == rII)
 }
