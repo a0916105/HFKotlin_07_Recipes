@@ -14,6 +14,17 @@ class Mushroom(val size: Int, val isMagic: Boolean) {
     }
 }
 
+//函式也可以使用預設值
+fun findRecipes(
+    title: String = "",
+    ingredient: String = "",
+    isVegetarian: Boolean = false,
+    difficulty: String = ""
+): Array<Recipe> {
+    //Code to find recipes
+    return arrayOf(Recipe(title, ingredient, isVegetarian, difficulty))
+}
+
 fun main(args: Array<String>) {
     /*val r1 = Recipe("Chicken Bhuna", false)
     val r2 = Recipe("Chicken Bhuna", false)
@@ -70,4 +81,8 @@ fun main(args: Array<String>) {
     println("m1 size is ${m1.size} and isMagic is ${m1.isMagic}")
     val m2 = Mushroom(true) //使用副建構式來建立
     println("m2 size is ${m2.size} and isMagic is ${m2.isMagic}")
+
+    //函式也可以使用預設值
+    val recipes = findRecipes("Thai Curry")
+    println(recipes[0])
 }
