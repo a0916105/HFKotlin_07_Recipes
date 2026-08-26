@@ -17,4 +17,7 @@ fun main(args: Array<String>) {
     //使用copy來複製資料物件，用來修改部分內容
     val r3 = r1.copy(isVegetarian = true)
     println(r3.toString())
+    //資料類別有componentN函式，取得按宣告順序屬性的值
+    val title = r3.component1() //val title = r3.title
+    println(title)
 }
