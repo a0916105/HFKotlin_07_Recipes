@@ -14,4 +14,7 @@ fun main(args: Array<String>) {
     //toString會回傳各個屬性的值
     println(r1.toString())
     println(r2.toString())
+    //使用copy來複製資料物件，用來修改部分內容
+    val r3 = r1.copy(isVegetarian = true)
+    println(r3.toString())
 }
